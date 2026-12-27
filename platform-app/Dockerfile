@@ -8,7 +8,9 @@ WORKDIR /app
 
 # Copy source and build only the application dependency graph.
 COPY . .
-RUN mvn -pl platform-app -am clean package -DskipTests -B
+RUN --mount=type=secret,id=kof-maven set -eu; set --; \
+    if [ -f /run/secrets/kof-maven ]; then set -- -s /run/secrets/kof-maven; fi; \
+    mvn "$@" -pl platform-app -am clean package -DskipTests -B
 
 # Runtime image
 FROM eclipse-temurin:21-jre-jammy
