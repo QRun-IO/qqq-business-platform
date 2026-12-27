@@ -2,6 +2,13 @@
 
 A comprehensive, self-hosted business platform providing integrated content management, customer relationship management, email marketing, and user authentication capabilities. Built on enterprise-grade technologies with production deployment support.
 
+The platform application image can use the KOF Maven Central mirror. On the KOF network, add
+`--secret id=kof-maven,src="$KOF_MAVEN_SETTINGS"` to each Docker build. Set `KOF_MAVEN_SETTINGS`
+to the absolute path of the public mirror XML from `agent-config/home/kof-central.xml`.
+Use only that credential-free file. The shared KOF container workflow supplies it automatically.
+Other builds keep their existing repositories. For Compose, add `kof-maven` to the service's
+`build.secrets` and set the top-level `secrets.kof-maven.file` to the same path.
+
 ## Overview
 
 The QQQ Business Platform delivers core business functionality through a unified interface, eliminating the need for multiple SaaS subscriptions while maintaining complete data ownership and control. The platform combines proven open-source technologies in a cohesive architecture designed for scalability and reliability.
